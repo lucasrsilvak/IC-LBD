@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dicionário de Dados - Hospitais e Leitos</title>
+    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        h1 {
+            color: #004a91;
+            text-align: center;
+        }
+        
+        /* Container da Tabela */
+        .tabela-container {
+            width: 90%;
+            /* AUMENTADO para caber a nova coluna */
+            max-width: 1400px; 
+            margin: 20px auto;
+            overflow-x: auto; /* Permite scroll horizontal em telas pequenas */
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 1px solid #ddd;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        /* Cabeçalho da Tabela */
+        thead tr {
+            background-color: #004a91;
+            color: #ffffff;
+        }
+        
+        th, td {
+            padding: 14px 18px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+            /* Centraliza os botões na última coluna */
+            vertical-align: middle;
+        }
+
+        th {
+            font-weight: 600;
+        }
+
+        /* Corpo da Tabela */
+        tbody tr:nth-of-type(even) {
+            background-color: #f6f8fa; /* Linhas alternadas */
+        }
+
+        tbody tr:hover {
+            background-color: #eef4fb; /* Efeito ao passar o mouse */
+        }
+
+        /* Estilo para códigos e tipos */
+        td:nth-child(3) { /* Coluna Formato */
+            font-family: "Courier New", Courier, monospace;
+            color: #c0392b; /* Vermelho escuro */
+            font-weight: 500;
+        }
+        
+        /* Notas e informações adicionais */
+        .info {
+            font-size: 0.9em;
+            color: #555;
+            display: block; /* Faz a nota ficar abaixo */
+            margin-top: 4px;
+        }
+
+        /* --- NOVO: Estilo dos Botões --- */
+        .btn-mapa {
+            display: inline-block;
+            padding: 6px 12px;
+            margin: 2px;
+            font-size: 0.9em;
+            font-weight: bold;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap; /* Impede que o texto quebre */
+        }
+        .btn-mapa:hover {
+            opacity: 0.9;
+        }
+        /* Botão Azul para UF */
+        .btn-uf {
+            background-color: #007bff;
+        }
+        /* Botão Verde para Município */
+        .btn-mun {
+            background-color: #28a745;
+        }
+        .btn-dist {
+            background-color: purple;
+        }
+        .btn-evo {
+            background-color: orange;
+        }
+        /* --- Fim do Novo Estilo --- */
+
+    </style>
+</head>
+<body>
+
+    <h1>Dicionário de Dados: Hospitais e Leitos</h1>
+
+    <div class="tabela-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome da Coluna</th>
+                    <th>Descrição</th>
+                    <th>Formato</th>
+                    <th>Informação Adicional</th>
+                    <th>Visualizar Dados</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>regiao_brasil_hospital</td>
+                    <td>Região do Brasil</td>
+                    <td>varchar(12)</td>
+                    <td></td>
+                    <td></td> </tr>
+                <tr>
+                    <td>uf_hospital</td>
+                    <td>Unidade Federativa (Estado)</td>
+                    <td>char(2)</td>
+                    <td class="info">Ex: "SP", "RJ", "MG"</td>
+                    <td></td> </tr>
+                <tr>
+                    <td>codigo_ibge</td>
+                    <td>Código do município (IBGE)</td>
+                    <td>varchar(6)</td>
+                    <td>1.496.866 valores nulos</td>
+                    <td></td> </tr>
+                <tr>
+                    <td>municipio_hospital</td>
+                    <td>Nome do município</td>
+                    <td>varchar(60)</td>
+                    <td></td>
+                    <td></td> </tr>
+                <tr>
+                    <td>cnes</td>
+                    <td>Cadastro Nacional de Estabelecimentos de Saúde</td>
+                    <td>varchar(7)</td>
+                    <td class="info">Identificador único do hospital</td>
+                    <td>
+                        <a href="heatmap_hospitais_uf.html" target="_blank" class="btn-mapa btn-uf">Por UF</a>
+                        <a href="heatmap_hospitais_municipios.html" target="_blank" class="btn-mapa btn-mun">Por Município</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>endereco_hospital</td>
+                    <td>Logradouro (Rua, Avenida, etc.)</td>
+                    <td>varchar(60)</td>
+                    <td></td>
+                    <td></td> </tr>
+                <tr>
+                    <td>numero_endereco_hospital</td>
+                    <td>Número</td>
+                    <td>varchar(10)</td>
+                    <td></td>
+                    <td></td> </tr>
+                <tr>
+                    <td>complemento_endereco_hospital</td>
+                    <td>Complemento (Sala, Bloco, etc.)</td>
+                    <td>varchar(20)</td>
+                    <td></td>
+                    <td></td> </tr>
+                <tr>
+                    <td>bairro_hospital</td>
+                    <td>Bairro</td>
+                    <td>varchar(60)</td>
+                    <td></td>
+                    <td></td> </tr>
+                <tr>
+                    <td>cep_hospital</td>
+                    <td>Código de Endereçamento Postal</td>
+                    <td>char(8)</td>
+                    <td class="info"></td>
+                    <td></td> </tr>
+                <tr>
+                    <td>nome_hospital</td>
+                    <td>Nome fantasia do estabelecimento</td>
+                    <td>varchar(200)</td>
+                    <td></td>
+                    <td></td> </tr>
+                <tr>
+                    <td>nome_razao_social_hospital</td>
+                    <td>Razão Social do estabelecimento</td>
+                    <td>varchar(60)</td>
+                    <td></td>
+                    <td></td> </tr>
+                <tr>
+                    <td>tipo_gestao_do_hospital</td>
+                    <td>Tipo de gestão</td>
+                    <td>char(1)</td>
+                    <td class="info">
+                        M – Municipal<br>
+                        E – Estadual<br>
+                        D – Dupla<br>
+                        S – Sem Gestão
+                    </td>
+                    <td><a href="grafico_tp_gestao.html" target="_blank" class="btn-mapa btn-dist">Ver dist.</a>
+                    <a href="evolucao_por_tp_gestao.html" target="_blank" class="btn-mapa btn-evo">Ver evolução</a></td> </tr>
+                <tr>
+                    <td>codigo_tipo_da_unidade</td>
+                    <td>Código do tipo de unidade</td>
+                    <td>varchar(2)</td>
+                    <td></td>
+                    <td></td> </tr>
+                <tr>
+                    <td>descricao_do_tipo_da_unidade</td>
+                    <td>Descrição do tipo de unidade</td>
+                    <td>varchar(60)</td>
+                    <td class="info">
+                        HOSPITAL ESPECIALIZADO, HOSPITAL GERAL...
+                    </td>
+                    <td><a href="grafico_ds_tipo_unidade.html" target="_blank" class="btn-mapa btn-dist">Ver dist.</a>
+                    <a href="evolucao_por_ds_tipo_unidade.html" target="_blank" class="btn-mapa btn-evo">Ver evolução</a></td> </tr>
+                <tr>
+                    <td>natureza_juridica_do_hospital</td>
+                    <td>Código da natureza jurídica</td>
+                    <td>varchar(4)</td>
+                    <td></td>
+                    <td></td> </tr>
+                <tr>
+                    <td>descricao_da_natureza_juridica_do_hosptial</td>
+                    <td>Descrição da natureza jurídica</td>
+                    <td>varchar(60)</td>
+                    <td class="info">
+                        HOSPITAL_FILANTRÓPICO, HOSPITAL_PRIVADO...
+                    </td>
+                    <td><a href="grafico_natureza_juridica.html" target="_blank" class="btn-mapa btn-dist">Ver dist.</a>
+                    <a href="evolucao_por_natureza_juridica.html" target="_blank" class="btn-mapa btn-evo">Ver evolução</a></td> </tr>
+                <tr>
+                    <td>motivo_desabilitacao_hospital,_caso_desabilitado</td>
+                    <td>Motivo da desabilitação (se aplicável)</td>
+                    <td>varchar(60)</td>
+                    <td></td>
+                    <td></td> </tr>
+                <tr>
+                    <td>email</td>
+                    <td>Email de contato</td>
+                    <td>varchar(60)</td>
+                    <td></td>
+                    <td></td> </tr>
+                <tr>
+                    <td>telefone</td>
+                    <td>Telefone de contato</td>
+                    <td>varchar(40)</td>
+                    <td class="info">Não padronizado</td>
+                    <td></td> </tr>
+                
+                <tr>
+                    <td>leitos_geral</td>
+                    <td>Total de leitos de internação existentes</td>
+                    <td>int</td>
+                    <td></td>
+                    <td>
+                        <a href="heatmap_uf_leitos_geral.html" target="_blank" class="btn-mapa btn-uf">Por UF</a>
+                        <a href="heatmap_municipios_leitos_geral.html" target="_blank" class="btn-mapa btn-mun">Por Município</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>leitos_SUS</td>
+                    <td>Total de leitos de internação destinados ao SUS</td>
+                    <td>int</td>
+                    <td>53 valores nulos</td>
+                    <td>
+                        <a href="heatmap_uf_leitos_sus.html" target="_blank" class="btn-mapa btn-uf">Por UF</a>
+                        <a href="heatmap_municipios_leitos_sus.html" target="_blank" class="btn-mapa btn-mun">Por Município</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>UTI_total</td>
+                    <td>Total de leitos de UTI existentes</td>
+                    <td>int</td>
+                    <td></td>
+                    <td>
+                        <a href="heatmap_uf_uti_total.html" target="_blank" class="btn-mapa btn-uf">Por UF</a>
+                        <a href="heatmap_municipios_uti_total.html" target="_blank" class="btn-mapa btn-mun">Por Município</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>UTI_sus</td>
+                    <td>Total de leitos de UTI destinados ao SUS</td>
+                    <td>int</td>
+                    <td></td>
+                    <td>
+                        <a href="heatmap_uf_uti_sus_total.html" target="_blank" class="btn-mapa btn-uf">Por UF</a>
+                        <a href="heatmap_municipios_uti_sus_total.html" target="_blank" class="btn-mapa btn-mun">Por Município</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>UTI_adulto</td>
+                    <td>Total de leitos de UTI Adulto existentes</td>
+                    <td>int</td>
+                    <td></td>
+                    <td>
+                        <a href="heatmap_uf_uti_adulto.html" target="_blank" class="btn-mapa btn-uf">Por UF</a>
+                        <a href="heatmap_municipios_uti_adulto.html" target="_blank" class="btn-mapa btn-mun">Por Município</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>UTI_sus_adulto</td>
+                    <td>Total de leitos de UTI Adulto destinados ao SUS</td>
+                    <td>int</td>
+                    <td></td>
+                    <td>
+                        <a href="heatmap_uf_uti_sus_adulto.html" target="_blank" class="btn-mapa btn-uf">Por UF</a>
+                        <a href="heatmap_municipios_uti_sus_adulto.html" target="_blank" class="btn-mapa btn-mun">Por Município</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>UTI_pediatrico</td>
+                    <td>Total de leitos de UTI Pediátrico existentes</td>
+                    <td>int</td>
+                    <td></td>
+                    <td>
+                        <a href="heatmap_uf_uti_pediatrico.html" target="_blank" class="btn-mapa btn-uf">Por UF</a>
+                        <a href="heatmap_municipios_uti_pediatrico.html" target="_blank" class="btn-mapa btn-mun">Por Município</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>UTI_sus_pediatrico</td>
+                    <td>Total de leitos de UTI Pediátrico destinados ao SUS</td>
+                    <td>int</td>
+                    <td></td>
+                    <td>
+                        <a href="heatmap_uf_uti_sus_pediatrico.html" target="_blank" class="btn-mapa btn-uf">Por UF</a>
+                        <a href="heatmap_municipios_uti_sus_pediatrico.html" target="_blank" class="btn-mapa btn-mun">Por Município</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>UTI_neonatal</td>
+                    <td>Total de leitos de UTI Neonatal existentes</td>
+                    <td>int</td>
+                    <td></td>
+                    <td>
+                        <a href="heatmap_uf_uti_neonatal.html" target="_blank" class="btn-mapa btn-uf">Por UF</a>
+                        <a href="heatmap_municipios_uti_neonatal.html" target="_blank" class="btn-mapa btn-mun">Por Município</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>UTI_sus_neonatal</td>
+                    <td>Total de leitos de UTI Neonatal destinados ao SUS</td>
+                    <td>int</td>
+                    <td></td>
+                    <td>
+                        <a href="heatmap_uf_uti_sus_neonatal.html" target="_blank" class="btn-mapa btn-uf">Por UF</a>
+                        <a href="heatmap_municipios_uti_sus_neonatal.html" target="_blank" class="btn-mapa btn-mun">Por Município</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>UTI_queimado</td>
+                    <td>Total de leitos de UTI para Queimados existentes</td>
+                    <td>int</td>
+                    <td></td>
+                    <td>
+                        <a href="heatmap_uf_uti_queimado.html" target="_blank" class="btn-mapa btn-uf">Por UF</a>
+                        <a href="heatmap_municipios_uti_queimado.html" target="_blank" class="btn-mapa btn-mun">Por Município</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>UTI_sus_queimado</td>
+                    <td>Total de leitos de UTI para Queimados destinados ao SUS</td>
+                    <td>int</td>
+                    <td></td>
+                    <td>
+                        <a href="heatmap_uf_uti_sus_queimado.html" target="_blank" class="btn-mapa btn-uf">Por UF</a>
+                        <a href="heatmap_municipios_uti_sus_queimado.html" target="_blank" class="btn-mapa btn-mun">Por Município</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>UTI_coronariana</td>
+                    <td>Total de leitos de UTI Coronariana (UCO) existentes</td>
+                    <td>int</td>
+                    <td></td>
+                    <td>
+                        <a href="heatmap_uf_uti_coronariana.html" target="_blank" class="btn-mapa btn-uf">Por UF</a>
+                        <a href="heatmap_municipios_uti_coronariana.html" target="_blank" class="btn-mapa btn-mun">Por Município</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>UTI_sus_coronariana</td>
+                    <td>Total de leitos de UTI Coronariana (UCO) destinados ao SUS</td>
+                    <td>int</td>
+                    <td></td>
+                    <td>
+                        <a href="heatmap_uf_uti_sus_coronariana.html" target="_blank" class="btn-mapa btn-uf">Por UF</a>
+                        <a href="heatmap_municipios_uti_sus_coronariana.html" target="_blank" class="btn-mapa btn-mun">Por Município</a>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>data_competencia_info</td>
+                    <td>Ano e mês de competência da informação</td>
+                    <td>varchar(6)</td>
+                    <td class="info">Formato YYYYMM (ex: 202401)</td>
+                    <td></td> </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
